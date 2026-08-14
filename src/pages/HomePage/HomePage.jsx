@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import logo from '../../images/logo.png'
 import styles from './HomePage.module.css'
 
@@ -15,6 +16,9 @@ const resources = [
 ]
 
 function HomePage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const closeMenu = () => setIsMenuOpen(false)
+
   return (
     <div className={styles.page}>
       <div className={styles.utilityBar}>
@@ -44,14 +48,28 @@ function HomePage() {
 
       <div className={styles.navBar}>
         <div>
-          <nav className={styles.mainNav} aria-label="Navegación principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#publicaciones">Edición actual</a>
-            <a href="#archivo">Archivo</a>
-            <a href="#acerca">La revista</a>
-            <a href="#autores">Para autores</a>
+          <button
+            className={styles.menuButton}
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span className={styles.menuIcon} aria-hidden="true"><i /><i /><i /></span>
+            Menú
+          </button>
+          <nav
+            id="main-navigation"
+            className={`${styles.mainNav} ${isMenuOpen ? styles.mainNavOpen : ''}`}
+            aria-label="Navegación principal"
+          >
+            <a href="#inicio" onClick={closeMenu}>Inicio</a>
+            <a href="#publicaciones" onClick={closeMenu}>Edición actual</a>
+            <a href="#archivo" onClick={closeMenu}>Archivo</a>
+            <a href="#acerca" onClick={closeMenu}>La revista</a>
+            <a href="#autores" onClick={closeMenu}>Para autores</a>
           </nav>
-          <a className={styles.submitLink} href="#convocatoria">Enviar manuscrito <span>↗</span></a>
+          <a className={styles.submitLink} href="#convocatoria" onClick={closeMenu}>Enviar manuscrito <span>↗</span></a>
         </div>
       </div>
 

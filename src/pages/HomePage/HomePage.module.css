@@ -16,6 +16,7 @@
 .mainNav { display: flex; align-items: center; gap: 32px; }
 .mainNav a { padding: 16px 0; color: #344b59; font-size: .83rem; font-weight: 700; text-decoration: none; }
 .mainNav a:first-child { color: #e76417; box-shadow: inset 0 -3px #e76417; }
+.menuButton { display: none; }
 .submitLink { padding: 10px 17px; border-radius: 5px; background: #e76417; color: #fff; font-size: .8rem; font-weight: 800; text-decoration: none; }
 .searchHero { position: relative; min-height: 535px; overflow: hidden; background: linear-gradient(110deg, #eef6f3 0%, #f6faf8 52%, #dceee7 100%); }
 .heroInner { position: relative; z-index: 2; padding: 85px 0; }
@@ -51,7 +52,7 @@
 @media (max-width: 650px) {
   .utilityBar > div, .header, .navBar > div, .heroInner, .journalIntro, .currentIssue, .authorSection { width: calc(100% - 32px); }
   .utilityBar > div { min-height: 38px; align-items: center; }
-  .utilityBar > div > span, .headerMeta, .mainNav a:not(:first-child) { display: none; }
+  .utilityBar > div > span, .headerMeta { display: none; }
   .utilityBar nav { width: 100%; justify-content: space-between; gap: 12px; }
   .utilityBar a, .utilityBar button { min-height: 32px; display: inline-flex; align-items: center; }
   .header { padding-block: 14px; }
@@ -60,8 +61,14 @@
   .brand span { min-width: 0; }
   .brand strong { font-size: clamp(.9rem, 4vw, 1rem); }
   .brand small { max-width: 190px; margin-top: 5px; font-size: .48rem; }
-  .navBar > div { min-height: 52px; }
-  .mainNav a { min-height: 50px; display: flex; align-items: center; padding: 0; }
+  .navBar > div { display: grid; grid-template-columns: 1fr auto; min-height: 58px; }
+  .menuButton { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-height: 44px; padding: 0; border: 0; background: transparent; color: #083858; font-size: .82rem; font-weight: 800; cursor: pointer; }
+  .menuIcon { display: grid; gap: 4px; width: 21px; }
+  .menuIcon i { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
+  .mainNav { display: none; grid-column: 1 / -1; align-items: stretch; flex-direction: column; gap: 0; width: 100%; padding: 4px 0 14px; border-top: 1px solid #e4eaed; }
+  .mainNavOpen { display: flex; }
+  .mainNav a { min-height: 48px; display: flex; align-items: center; padding: 0 4px; border-bottom: 1px solid #edf1f3; }
+  .mainNav a:first-child { box-shadow: none; }
   .submitLink { padding: 10px 13px; white-space: nowrap; }
   .searchHero { min-height: auto; }
   .searchHero h1 { max-width: 100%; font-size: clamp(2.55rem, 13vw, 3.1rem); line-height: 1; }
