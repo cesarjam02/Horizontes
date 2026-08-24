@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import logo from '../../images/logo.png'
+import SubmissionModal from '../../components/SubmissionModal/SubmissionModal.jsx'
 import styles from './HomePage.module.css'
 
 const disciplines = [
@@ -15,8 +16,9 @@ const resources = [
   { title: 'Ética de publicación', text: 'Principios de integridad, transparencia y buenas prácticas.' },
 ]
 
-function HomePage() {
+function HomePage({ onAdmin }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isSubmissionOpen, setIsSubmissionOpen] = useState(false)
   const closeMenu = () => setIsMenuOpen(false)
 
   return (
@@ -28,6 +30,7 @@ function HomePage() {
             <a href="#acerca">Acerca de la revista</a>
             <a href="#contacto">Contacto</a>
             <button type="button">ES <span>⌄</span></button>
+            <button type="button" onClick={onAdmin}>Administración</button>
           </nav>
         </div>
       </div>
@@ -69,7 +72,7 @@ function HomePage() {
             <a href="#acerca" onClick={closeMenu}>La revista</a>
             <a href="#autores" onClick={closeMenu}>Para autores</a>
           </nav>
-          <a className={styles.submitLink} href="#convocatoria" onClick={closeMenu}>Enviar manuscrito <span>↗</span></a>
+          <button className={styles.submitLink} type="button" onClick={() => { closeMenu(); setIsSubmissionOpen(true) }}>Enviar manuscrito <span>↗</span></button>
         </div>
       </div>
 
@@ -146,7 +149,7 @@ function HomePage() {
                 <span>Próximamente</span>
                 <div><strong>Los artículos aceptados se publicarán en esta sección.</strong><p>Cada registro incluirá autores, resumen, DOI, palabras clave y descarga.</p></div>
               </div>
-              <a className={styles.primaryButton} href="#convocatoria">Participar en la convocatoria</a>
+              <button className={styles.primaryButton} type="button" onClick={() => setIsSubmissionOpen(true)}>Participar en la convocatoria</button>
             </div>
           </div>
         </section>
@@ -167,7 +170,7 @@ function HomePage() {
 
         <section className={styles.callout} id="convocatoria">
           <div><p className={styles.sectionLabel}>Convocatoria abierta</p><h2>Tu investigación puede abrir un nuevo horizonte.</h2><p>Consulta las normas editoriales y envía tu manuscrito para evaluación.</p></div>
-          <div className={styles.calloutActions}><a href="mailto:contacto@horizontes.ec">Enviar manuscrito</a><a href="#autores">Revisar directrices</a></div>
+          <div className={styles.calloutActions}><button type="button" onClick={() => setIsSubmissionOpen(true)}>Enviar manuscrito</button><a href="#autores">Revisar directrices</a></div>
         </section>
 
         <section className={styles.ecologyStrip}>
@@ -182,6 +185,7 @@ function HomePage() {
         <div><strong>Contacto</strong><a href="mailto:contacto@horizontes.ec">contacto@horizontes.ec</a><p>Ciencia e innovación<br />desde Ecuador para el mundo.</p></div>
         <p className={styles.copyright}>© {new Date().getFullYear()} Horizontes de Investigación, Ciencia e Innovación. Contenido disponible bajo políticas de acceso abierto.</p>
       </footer>
+      {isSubmissionOpen && <SubmissionModal onClose={() => setIsSubmissionOpen(false)} />}
     </div>
   )
 }

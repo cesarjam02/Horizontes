@@ -116,3 +116,6 @@
   .footerBrand > strong { font-size: 1.55rem; }
   .copyright { margin-top: 5px !important; }
 }
+
+.submitLink, .primaryButton, .calloutActions button { border: 0; cursor: pointer; }
+.calloutActions button { padding: 14px; border: 1px solid #e76417; border-radius: 4px; background: #e76417; color: #fff; font-size: .8rem; font-weight: 800; text-align: center; }
